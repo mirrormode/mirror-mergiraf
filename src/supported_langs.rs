@@ -29,7 +29,11 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
         CommutativeParent::new("interface_body", " {\n", ";\n", "\n}\n"),
         CommutativeParent::new("object_type", " {\n", ";\n", "\n}\n"),
         CommutativeParent::new("enum_body", " {\n", ",\n", "\n}\n"),
-        CommutativeParent::new("object_pattern", "{", ", ", "}"),
+        CommutativeParent::new("object_pattern", "{", ", ", "}").restricted_to_groups(&[&[
+            "object_assignment_pattern",
+            "pair_pattern",
+            "shorthand_property_identifier_pattern",
+        ]]),
         CommutativeParent::without_delimiters("union_type", " | "),
         CommutativeParent::without_delimiters("intersection_type", " & "),
     ];
@@ -42,6 +46,8 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
         signature("property_signature", vec![vec![Field("name")]]),
         signature("property_identifier", vec![vec![]]),
         signature("shorthand_property_identifier", vec![vec![]]),
+        signature("shorthand_property_identifier_pattern", vec![vec![]]),
+        signature("object_assignment_pattern", vec![vec![Field("left")]]),
         signature("pair_pattern", vec![vec![Field("key")]]),
         signature("literal_type", vec![vec![]]), // for union and intersection types
     ];
