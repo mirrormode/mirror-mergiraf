@@ -620,9 +620,9 @@ checksum = "32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53"
 
 [[package]]
 name = "log"
-version = "0.4.34"
+version = "0.4.35"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f9f8bd3e56ce4dfc153cf470fffbfa98c7620958b312ca5c3a4b8d5181fd13c6"
+checksum = "5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c"
 
 [[package]]
 name = "memchr"
@@ -1148,7 +1148,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.3",
  "once_cell",
  "rustix",
  "windows-sys",
@@ -1276,9 +1276,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-cmake"
-version = "0.7.5"
+version = "0.7.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d22893fac54133fdb93497efc45713d53a96d93b035288c7a8ab0c2af77c0ddd"
+checksum = "4af210143be775f7ceede9e5ff6340d348945b42a2bace67a93cb7808c0083f8"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1296,9 +1296,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-dart-orchard"
-version = "0.7.0"
+version = "0.7.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a1a1fa2972c59e6f9c9529220baef8ec7c08246df12226d6a2562708a302cd59"
+checksum = "559e968512b93d439d4c6df438f740ab918cce7285c25c1d1317808a1061c407"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1366,9 +1366,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-gomod-orchard"
-version = "0.5.3"
+version = "0.5.8"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "8755c634adc6dafdd0c622920be61facd377b6583949ff7904eee577ce01645d"
+checksum = "3d237b29aebbbff10caafcd62f573bad48448edb4ee228bf8c61614564b4c576"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1376,9 +1376,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-gosum-orchard"
-version = "0.3.3"
+version = "0.3.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4a269f866df50eea3531a91b3603c951a2d9459a54f6b19bb89c86d3c0eb05b4"
+checksum = "46844e4b9272a5fcc2588b5410cc4d9b045b74b52c01c349e1253c49a87f6e7c"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1426,9 +1426,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-java-orchard"
-version = "0.5.22"
+version = "0.5.23"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "2a10cd0f8dc49a03b748cfe30566469a850b4a168ad329a7f204046166b8ed6f"
+checksum = "330cac0e7aa34a11457fb60aaa94bae6dc0bc424dcf17c0bdc93dd469a644239"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1552,9 +1552,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-python-orchard"
-version = "0.4.3"
+version = "0.6.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b8394188966e4b4f8f02ea2f1fa0dfc9f5af372673f7741bd3669373d6bd3a70"
+checksum = "71bb020b95776c71a7af7dfd62d7bab61b86dbf6c67f988b3f73a58e54e0aee9"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1602,9 +1602,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-rust-orchard"
-version = "0.16.10"
+version = "0.16.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ae59062ce889b2581ac33361c6a3799673c7496aafa64dd958ba0268c00e014f"
+checksum = "204a7981c47ecb56e7a00703f50050db9b4409a416325b537b92b9dc3acbb515"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1612,9 +1612,9 @@ dependencies = [
 
 [[package]]
 name = "tree-sitter-scala"
-version = "0.26.3"
+version = "0.26.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c554730d29306d9c7cdd26912638d2401378c26961e12d161a071df43f49b81b"
+checksum = "47d1822e9eb3fef8d3ba868d2886138596330315bb467f7ffb1084491027313b"
 dependencies = [
  "cc",
  "tree-sitter-language",
@@ -1898,14 +1898,15 @@ dependencies = [
 
 [[package]]
 name = "zip"
-version = "9.1.2"
+version = "9.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ec2e3161de27091f18a831d9494e9c53378a34833af5c1dda35ad85849da18d6"
+checksum = "e408c6cc4699dd017d53dc080cd51c2cea2b5354af57a1479bd265ed42911487"
 dependencies = [
  "crc32fast",
  "flate2",
  "getrandom 0.4.3",
  "indexmap 2.14.0",
+ "libc",
  "memchr",
  "nix",
  "typed-path",
