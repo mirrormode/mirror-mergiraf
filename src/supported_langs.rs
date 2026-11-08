@@ -579,7 +579,7 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
             alternate_names: &[],
             extensions: &["js", "jsx", "mjs", "cjs"],
             file_names: &[],
-            language: tree_sitter_javascript::LANGUAGE.into(),
+            language: tree_sitter_javascript_orchard::LANGUAGE.into(),
             atomic_nodes: &[],
             commutative_parents: vec![
                 CommutativeParent::new("object", "{", ", ", "}"),
@@ -596,7 +596,9 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
                     vec![vec![ChildKind("property_identifier")]],
                 ),
             ],
-            injections: Some(CompiledQuery::new(tree_sitter_javascript::INJECTIONS_QUERY)),
+            injections: Some(CompiledQuery::new(
+                tree_sitter_javascript_orchard::INJECTIONS_QUERY,
+            )),
             flattened_nodes: &[],
             extra_comment_nodes: &[],
             allow_parse_errors: false,

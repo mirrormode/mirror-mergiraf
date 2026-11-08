@@ -678,7 +678,7 @@ dependencies = [
  "tree-sitter-html",
  "tree-sitter-ini",
  "tree-sitter-java-orchard",
- "tree-sitter-javascript",
+ "tree-sitter-javascript-orchard",
  "tree-sitter-json",
  "tree-sitter-kotlin-ng",
  "tree-sitter-lua",
@@ -1435,10 +1435,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "tree-sitter-javascript"
-version = "0.25.0"
+name = "tree-sitter-javascript-orchard"
+version = "0.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "68204f2abc0627a90bdf06e605f5c470aa26fdcb2081ea553a04bdad756693f5"
+checksum = "dcab9fe6dff252f62013e570492d9c85556ec462d5b612dd1c07d54efd385020"
 dependencies = [
  "cc",
  "tree-sitter-language",
