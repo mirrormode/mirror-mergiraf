@@ -710,7 +710,7 @@ dependencies = [
  "tree-sitter-starlark",
  "tree-sitter-systemverilog",
  "tree-sitter-toml-ng",
- "tree-sitter-typescript",
+ "tree-sitter-typescript-next",
  "tree-sitter-xml",
  "tree-sitter-yaml",
  "typed-arena",
@@ -1680,10 +1680,10 @@ dependencies = [
 ]
 
 [[package]]
-name = "tree-sitter-typescript"
-version = "0.23.2"
+name = "tree-sitter-typescript-next"
+version = "0.24.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6c5f76ed8d947a75cc446d5fccd8b602ebf0cde64ccf2ffa434d873d7a575eff"
+checksum = "9d880c298a6f21d7ad5f07eda097fcbd341ae25ab325cad285f393ea3ca5c24f"
 dependencies = [
  "cc",
  "tree-sitter-language",
