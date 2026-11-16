@@ -49,7 +49,30 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
         signature("shorthand_property_identifier_pattern", vec![vec![]]),
         signature("object_assignment_pattern", vec![vec![Field("left")]]),
         signature("pair_pattern", vec![vec![Field("key")]]),
-        signature("literal_type", vec![vec![]]), // for union and intersection types
+        // members of union and intersection types
+        signature("array_type", vec![vec![]]),
+        signature("call_expression", vec![vec![]]), // import type: `import("m")`
+        signature("conditional_type", vec![vec![]]),
+        signature("constructor_type", vec![vec![]]),
+        signature("function_type", vec![vec![]]),
+        signature("generic_type", vec![vec![]]),
+        signature("index_type_query", vec![vec![]]),
+        signature("infer_type", vec![vec![]]),
+        signature("intersection_type", vec![vec![]]),
+        signature("literal_type", vec![vec![]]),
+        signature("lookup_type", vec![vec![]]),
+        signature("member_expression", vec![vec![]]), // import type: `import("m").T`
+        signature("nested_type_identifier", vec![vec![]]),
+        signature("object_type", vec![vec![]]),
+        signature("parenthesized_type", vec![vec![]]),
+        signature("predefined_type", vec![vec![]]),
+        signature("readonly_type", vec![vec![]]),
+        signature("template_literal_type", vec![vec![]]),
+        signature("this_type", vec![vec![]]),
+        signature("tuple_type", vec![vec![]]),
+        signature("type_identifier", vec![vec![]]),
+        signature("type_query", vec![vec![]]),
+        signature("union_type", vec![vec![]]),
     ];
     let typescript_flattened_nodes = &["union_type", "intersection_type"];
 
