@@ -1,6 +1,5 @@
-use crate::{MergeResult, ast::AstNode, pcs::Revision};
+use crate::{MergeResult, arenas::Arenas, ast::AstNode, pcs::Revision};
 use diffy_imara::{Algorithm, ConflictStyle, MergeOptions};
-use typed_arena::Arena;
 
 use crate::{lang_profile::LangProfile, parsed_merge::ParsedMerge, settings::DisplaySettings};
 pub const LINE_BASED_METHOD: &str = "line_based";
@@ -77,10 +76,9 @@ pub(crate) fn line_based_merge_with_duplicate_signature_detection(
     let mut merge_result = parsed_merge.into_merge_result(settings);
 
     let revision_has_issues = |contents: &str| {
-        let arena = Arena::new();
-        let ref_arena = Arena::new();
+        let arenas = Arenas::new();
 
-        let tree = AstNode::parse(contents, lang_profile, &arena, &ref_arena);
+        let tree = AstNode::parse(contents, lang_profile, &arenas);
 
         tree.map_or(true, AstNode::has_signature_conflicts)
     };

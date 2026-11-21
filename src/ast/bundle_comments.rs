@@ -1,9 +1,8 @@
 use std::cmp::Ordering;
 
 use nonempty_collections::{NEVec, nev};
-use typed_arena::Arena;
 
-use crate::lang_profile::CommutativeParent;
+use crate::{arenas::Arenas, lang_profile::CommutativeParent};
 
 use super::AstNode;
 
@@ -61,7 +60,7 @@ impl<'a> AstNode<'a> {
         children: Vec<&'a Self>,
         global_source: &'a str,
         commutative_parent: &CommutativeParent,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
     ) -> Vec<&'a Self> {
         let mut new_children: Vec<&'a Self> = Vec::with_capacity(children.len());
@@ -169,7 +168,7 @@ impl<'a> AstNode<'a> {
                             node,
                             comments,
                             global_source,
-                            arena,
+                            arenas,
                             next_node_id,
                         ));
                     } else {
@@ -224,7 +223,7 @@ impl<'a> AstNode<'a> {
                             non_comment,
                             comments,
                             global_source,
-                            arena,
+                            arenas,
                             next_node_id,
                         ));
 
@@ -261,7 +260,7 @@ impl<'a> AstNode<'a> {
                                 non_comment,
                                 comments,
                                 global_source,
-                                arena,
+                                arenas,
                                 next_node_id,
                             ));
 
@@ -325,7 +324,7 @@ impl<'a> AstNode<'a> {
                                     node,
                                     comments,
                                     global_source,
-                                    arena,
+                                    arenas,
                                     next_node_id,
                                 ));
                         }
@@ -359,7 +358,7 @@ impl<'a> AstNode<'a> {
                     non_comment,
                     comments,
                     global_source,
-                    arena,
+                    arenas,
                     next_node_id,
                 ));
             }
@@ -389,7 +388,7 @@ impl<'a> AstNode<'a> {
         node: &'a Self,
         comments: NEVec<&'a Self>,
         global_source: &'a str,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
     ) -> &'a Self {
         let bundled_byte_range = comments.first().byte_range.start..node.byte_range.end;
@@ -402,7 +401,7 @@ impl<'a> AstNode<'a> {
             bundled_byte_range,
             bundled_children,
             global_source,
-            arena,
+            arenas,
             next_node_id,
         )
     }
@@ -429,7 +428,7 @@ impl<'a> AstNode<'a> {
         node: &'a Self,
         comments: NEVec<&'a Self>,
         global_source: &'a str,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
     ) -> &'a Self {
         let bundled_byte_range = node.byte_range.start..comments.last().byte_range.end;
@@ -440,7 +439,7 @@ impl<'a> AstNode<'a> {
             bundled_byte_range,
             bundled_children,
             global_source,
-            arena,
+            arenas,
             next_node_id,
         )
     }
@@ -453,19 +452,19 @@ impl<'a> AstNode<'a> {
         bundled_new_byte_range: std::ops::Range<usize>,
         bundled_new_children: Vec<&'a Self>,
         global_source: &'a str,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
     ) -> &'a Self {
         Self::internal_finalize(
             bundled.lang_profile,
-            arena,
+            arenas,
             next_node_id,
-            bundled.field_name,
+            bundled.field_name.map(|name| arenas.store_string(name)),
             bundled.is_extra,
             bundled_new_children,
             &global_source[bundled_new_byte_range.clone()],
             bundled_new_byte_range,
-            bundled.kind,
+            arenas.store_string(bundled.kind),
             bundled.commutative_parent,
         )
     }

@@ -1,12 +1,11 @@
 use std::{path::Path, time::Instant};
 
 use log::debug;
-use typed_arena::Arena;
 
 use crate::{
-    MergeResult, Revision, ast::AstNode, lang_profile::LangProfile, matching::ApproxExactMatching,
-    merge_3dm::three_way_merge, parsed_merge::ParsedMerge, settings::DisplaySettings,
-    tree_matcher::TreeMatcher,
+    MergeResult, Revision, arenas::Arenas, ast::AstNode, lang_profile::LangProfile,
+    matching::ApproxExactMatching, merge_3dm::three_way_merge, parsed_merge::ParsedMerge,
+    settings::DisplaySettings, tree_matcher::TreeMatcher,
 };
 
 pub const STRUCTURED_RESOLUTION_METHOD: &str = "structured_resolution";
@@ -32,8 +31,7 @@ pub fn structured_merge(
     lang_profile: &LangProfile,
     debug_dir: Option<&Path>,
 ) -> Result<MergeResult, String> {
-    let arena = Arena::new();
-    let ref_arena = Arena::new();
+    let arenas = Arenas::new();
 
     let primary_matcher = TreeMatcher {
         min_height: 1,
@@ -49,9 +47,9 @@ pub fn structured_merge(
     };
 
     let start = Instant::now();
-    let tree_base = AstNode::parse(contents_base, lang_profile, &arena, &ref_arena);
-    let tree_left = AstNode::parse(contents_left, lang_profile, &arena, &ref_arena);
-    let tree_right = AstNode::parse(contents_right, lang_profile, &arena, &ref_arena);
+    let tree_base = AstNode::parse(contents_base, lang_profile, &arenas);
+    let tree_left = AstNode::parse(contents_left, lang_profile, &arenas);
+    let tree_right = AstNode::parse(contents_right, lang_profile, &arenas);
     debug!("parsing all three files took {:?}", start.elapsed());
 
     // detect a merge in zdiff3 style
@@ -108,15 +106,8 @@ pub fn structured_merge(
     };
     for revision in revisions_to_check {
         let merged_revision = merged_text.reconstruct_revision(*revision);
-        let arena = Arena::new();
-        let ref_arena = Arena::new();
-        let tree = AstNode::parse(
-            &merged_revision,
-            lang_profile,
-            &arena,
-            &ref_arena,
-        )
-        .map_err(|err| {
+        let arenas = Arenas::new();
+        let tree = AstNode::parse(&merged_revision, lang_profile, &arenas).map_err(|err| {
             format!(
                 "merge discarded because rendered revision {revision} has a parsing error: {err}"
             )

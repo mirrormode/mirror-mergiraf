@@ -25,6 +25,7 @@ use tree_sitter::{
 use typed_arena::Arena;
 
 use crate::{
+    arenas::Arenas,
     lang_profile::{CommutativeParent, LangProfile, ParentType},
     signature::{Signature, SignatureDefinition},
 };
@@ -78,9 +79,9 @@ pub struct AstNode<'a> {
     /// The portion of the source code which corresponds to this node
     pub source: &'a str,
     /// The type of node as returned by tree-sitter
-    pub kind: &'static str,
+    pub kind: &'a str,
     /// The field name via which this node can be accessed from its parent
-    pub field_name: Option<&'static str>,
+    pub field_name: Option<&'a str>,
     /// The range of bytes in the original source code that the source of this node spans
     pub byte_range: Range<usize>,
     /// An internal node id, guaranteed to be unique within the tree.
@@ -107,12 +108,11 @@ impl<'a> AstNode<'a> {
     pub fn parse(
         source: &'a str,
         lang_profile: &'a LangProfile,
-        arena: &'a Arena<Self>,
-        ref_arena: &'a Arena<&'a Self>,
+        arenas: &'a Arenas<'a>,
     ) -> Result<&'a Self, ParsingError> {
         let mut next_node_id = 1;
-        let root = Self::parse_root(source, None, lang_profile, arena, &mut next_node_id)?;
-        root.internal_precompute_root_dfs(ref_arena);
+        let root = Self::parse_root(source, None, lang_profile, arenas, &mut next_node_id)?;
+        root.internal_precompute_root_dfs(arenas);
         Ok(root)
     }
 
@@ -123,7 +123,7 @@ impl<'a> AstNode<'a> {
         source: &'a str,
         range: Option<TSRange>,
         lang_profile: &'a LangProfile,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
     ) -> Result<&'a Self, ParsingError> {
         let mut parser = Parser::new();
@@ -151,7 +151,7 @@ impl<'a> AstNode<'a> {
             &mut tree.walk(),
             source,
             lang_profile,
-            arena,
+            arenas,
             next_node_id,
             &node_id_to_injection_lang,
             &node_id_to_commutative_parent,
@@ -248,7 +248,7 @@ impl<'a> AstNode<'a> {
         cursor: &mut TreeCursor<'b>,
         global_source: &'a str,
         lang_profile: &'a LangProfile,
-        arena: &'a Arena<Self>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
         node_id_to_injection_lang: &FxHashMap<usize, &'static LangProfile>,
         node_id_to_commutative_parent: &FxHashMap<usize, &'a CommutativeParent>,
@@ -272,7 +272,7 @@ impl<'a> AstNode<'a> {
                 global_source,
                 Some(range),
                 injection_lang,
-                arena,
+                arenas,
                 next_node_id,
             ) {
                 children.push(injected_root);
@@ -285,7 +285,7 @@ impl<'a> AstNode<'a> {
                     cursor,
                     global_source,
                     lang_profile,
-                    arena,
+                    arenas,
                     next_node_id,
                     node_id_to_injection_lang,
                     node_id_to_commutative_parent,
@@ -380,7 +380,7 @@ impl<'a> AstNode<'a> {
                 let start_position = offset + line.len() - trimmed.len();
                 let mut hasher = crate::fxhasher();
                 trimmed.hash(&mut hasher);
-                children.push(arena.alloc(Self {
+                children.push(arenas.ast_nodes.alloc(Self {
                     hash: hasher.finish(),
                     children: Vec::new(),
                     field_to_children: FxHashMap::default(),
@@ -420,21 +420,21 @@ impl<'a> AstNode<'a> {
                 children,
                 global_source,
                 commutative_parent,
-                arena,
+                arenas,
                 next_node_id,
             );
         }
 
         let node = Self::internal_finalize(
             lang_profile,
-            arena,
+            arenas,
             next_node_id,
-            field_name,
+            field_name.map(|name| arenas.store_string(name)),
             node.is_extra(),
             children,
             local_source,
             range,
-            kind,
+            arenas.store_string(kind),
             commutative_parent,
         );
         Ok(node)
@@ -444,17 +444,17 @@ impl<'a> AstNode<'a> {
     #[allow(clippy::too_many_arguments, reason = "hopefully it gets inlined?..")]
     fn internal_finalize(
         lang_profile: &'a LangProfile,
-        arena: &'a Arena<AstNode<'a>>,
+        arenas: &'a Arenas<'a>,
         next_node_id: &mut usize,
-        field_name: Option<&'static str>,
+        field_name: Option<&'a str>,
         is_extra: bool,
         children: Vec<&'a AstNode<'a>>,
         source: &'a str,
         byte_range: Range<usize>,
-        kind: &'static str,
+        kind: &'a str,
         commutative_parent: Option<&'a CommutativeParent>,
     ) -> &'a Self {
-        let field_to_children: FxHashMap<&'static str, Vec<&Self>> = children
+        let field_to_children: FxHashMap<&'a str, Vec<&Self>> = children
             .iter()
             .filter_map(|c| c.field_name.map(|name| (name, c)))
             .fold(FxHashMap::default(), |mut acc, (name, c)| {
@@ -481,7 +481,7 @@ impl<'a> AstNode<'a> {
             .map(|child| child.descendant_count)
             .sum::<usize>();
 
-        let result = arena.alloc(Self {
+        let result = arenas.ast_nodes.alloc(Self {
             hash: hasher.finish(),
             children,
             field_to_children,
@@ -509,7 +509,7 @@ impl<'a> AstNode<'a> {
         }
     }
 
-    fn internal_precompute_root_dfs(&'a self, ref_arena: &'a Arena<&'a Self>) {
+    fn internal_precompute_root_dfs(&'a self, arenas: &'a Arenas<'a>) {
         let mut result = vec![];
 
         let mut worklist = vec![self];
@@ -518,7 +518,7 @@ impl<'a> AstNode<'a> {
             result.push(node);
         }
 
-        let result = ref_arena.alloc_extend(result);
+        let result = arenas.ast_node_refs.alloc_extend(result);
 
         fn process_node<'a>(node: &'a AstNode<'a>, result: &'a [&'a AstNode<'a>], i: &mut usize) {
             let start = *i;
@@ -1298,7 +1298,7 @@ mod tests {
         let lang_profile = LangProfile::detect_from_filename("test.json")
             .expect("could not load language profile");
 
-        let parse = AstNode::parse("[\n {,\n]", lang_profile, &ctx.arena, &ctx.ref_arena);
+        let parse = AstNode::parse("[\n {,\n]", lang_profile, &ctx.arenas);
 
         assert_eq!(
             parse,
@@ -1311,12 +1311,7 @@ mod tests {
             })
         );
 
-        let parse = AstNode::parse(
-            "属于个人的非赢利性开源项目",
-            lang_profile,
-            &ctx.arena,
-            &ctx.ref_arena,
-        );
+        let parse = AstNode::parse("属于个人的非赢利性开源项目", lang_profile, &ctx.arenas);
 
         assert_eq!(
             parse,
@@ -1335,7 +1330,7 @@ mod tests {
         let ctx = ctx();
         let lang_profile = LangProfile::detect_from_filename("test.java")
             .expect("Could not load the Java lang profile");
-        let parse = AstNode::parse("class Test {", lang_profile, &ctx.arena, &ctx.ref_arena);
+        let parse = AstNode::parse("class Test {", lang_profile, &ctx.arenas);
 
         assert_eq!(
             parse,

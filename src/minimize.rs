@@ -8,6 +8,7 @@ use std::{
 };
 
 use crate::{
+    arenas::Arenas,
     ast::{AstNode, ParsingError},
     class_mapping::{ClassMapping, Leader, RevNode, RevisionNESet},
     lang_profile::LangProfile,
@@ -23,7 +24,6 @@ use log::{info, warn};
 use rand::{Rng, SeedableRng, rngs::StdRng, seq::IndexedRandom};
 use tempfile::tempdir;
 use thiserror::Error;
-use typed_arena::Arena;
 
 /// Incrementally minimize a test case by removing elements synchronously
 /// from all sides where they are present.
@@ -164,13 +164,12 @@ fn attempt_minimization_step(
         .expect("Could not detect the language for the test case");
 
     // Parse the files
-    let arena = Arena::new();
-    let ref_arena = Arena::new();
-    let tree_base = AstNode::parse(&contents_base, lang_profile, &arena, &ref_arena)
+    let arenas = Arenas::new();
+    let tree_base = AstNode::parse(&contents_base, lang_profile, &arenas)
         .expect("Base file in test case doesn't parse");
-    let tree_left = AstNode::parse(&contents_left, lang_profile, &arena, &ref_arena)
+    let tree_left = AstNode::parse(&contents_left, lang_profile, &arenas)
         .expect("Left file in test case doesn't parse");
-    let tree_right = AstNode::parse(&contents_right, lang_profile, &arena, &ref_arena)
+    let tree_right = AstNode::parse(&contents_right, lang_profile, &arenas)
         .expect("Right file in test case doesn't parse");
 
     // Match all three pairs of trees
@@ -383,9 +382,8 @@ fn new_contents<'a>(
         .to_merged_text(class_mapping)
         .render(&DisplaySettings::default());
 
-    let arena = Arena::new();
-    let ref_arena = Arena::new();
-    let new_contents_reparsed = AstNode::parse(&new_contents, lang_profile, &arena, &ref_arena)
+    let arenas = Arenas::new();
+    let new_contents_reparsed = AstNode::parse(&new_contents, lang_profile, &arenas)
         .map_err(AttemptFailure::SyntaxError)?;
 
     if merged_tree.isomorphic_to_source(new_contents_reparsed, rev, class_mapping) {

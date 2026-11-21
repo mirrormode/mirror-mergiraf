@@ -180,7 +180,7 @@ impl<'a> MergedTree<'a> {
     }
 
     /// Determines with which field of its parent this node is associated
-    pub(crate) fn field_name(&self, class_mapping: &ClassMapping<'a>) -> Option<&'static str> {
+    pub(crate) fn field_name(&self, class_mapping: &ClassMapping<'a>) -> Option<&'a str> {
         match self {
             Self::ExactTree { node, .. }
             | Self::LineBasedMerge { node, .. }
@@ -190,7 +190,7 @@ impl<'a> MergedTree<'a> {
     }
 
     /// The `kind` of the underlying AST node, if any.
-    pub(crate) fn kind(&self) -> Option<&'static str> {
+    pub(crate) fn kind(&self) -> Option<&'a str> {
         match self {
             Self::ExactTree { node, .. }
             | Self::LineBasedMerge { node, .. }

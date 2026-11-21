@@ -297,7 +297,7 @@ impl TreeMatcher {
         recovery_matching: &mut Matching<'a>,
     ) {
         // index children by type and signature
-        let left_children: MultiMap<(&'static str, Option<Signature>), &'a AstNode<'a>> = left
+        let left_children: MultiMap<(&'a str, Option<Signature>), &'a AstNode<'a>> = left
             .children
             .iter()
             .map(|node| {
@@ -307,7 +307,7 @@ impl TreeMatcher {
                 )
             })
             .collect();
-        let right_children: MultiMap<(&'static str, Option<&Signature>), &'a AstNode<'a>> = right
+        let right_children: MultiMap<(&'a str, Option<&Signature>), &'a AstNode<'a>> = right
             .children
             .iter()
             .map(|node| {
@@ -429,7 +429,7 @@ struct TEDTree<'a> {
 }
 
 impl<'a> tree_edit_distance::Node for TEDTree<'a> {
-    type Kind = (&'static str, Option<&'a str>, Option<usize>);
+    type Kind = (&'a str, Option<&'a str>, Option<usize>);
 
     fn kind(&self) -> Self::Kind {
         let maybe_source = if self.children.is_empty() {

@@ -7,13 +7,9 @@ use std::{
 
 use clap::{Parser, Subcommand};
 use mergiraf::{
-    ast::AstNode,
-    lang_profile::LangProfile,
-    minimize::minimize,
-    // XXX: move the uses to lib to avoid making these public?
+    arenas::Arenas, ast::AstNode, lang_profile::LangProfile, minimize::minimize,
     newline::normalize_to_lf,
 };
-use typed_arena::Arena;
 
 /// Dev helper for contributing to Mergiraf
 #[derive(Parser, Debug)]
@@ -98,8 +94,7 @@ fn main() {
 }
 
 fn real_main(args: &CliArgs) -> Result<i32, String> {
-    let arena = Arena::new();
-    let ref_arena = Arena::new();
+    let arenas = Arenas::new();
 
     let lang_profile = |language_determining_path| {
         LangProfile::find(language_determining_path, args.language.as_deref(), None)
@@ -114,7 +109,7 @@ fn real_main(args: &CliArgs) -> Result<i32, String> {
     };
 
     let parse = |contents, lang_profile| -> Result<&AstNode, String> {
-        AstNode::parse(contents, lang_profile, &arena, &ref_arena)
+        AstNode::parse(contents, lang_profile, &arenas)
             .map_err(|err| format!("File has parse errors: {err}"))
     };
 

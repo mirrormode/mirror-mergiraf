@@ -15,6 +15,7 @@
 //! Mergiraf is not designed to be used as a library so far, the Rust API is therefore not meant
 //! to be stable.
 
+pub mod arenas;
 pub mod ast;
 pub mod attempts;
 pub mod bug_reporter;

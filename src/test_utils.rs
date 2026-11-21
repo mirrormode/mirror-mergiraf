@@ -1,18 +1,15 @@
 use std::hash::{Hash, Hasher};
-use typed_arena::Arena;
 
-use crate::{ast::AstNode, lang_profile::LangProfile, tree_matcher::TreeMatcher};
+use crate::{arenas::Arenas, ast::AstNode, lang_profile::LangProfile, tree_matcher::TreeMatcher};
 
 /// Provides a set of utilities to help write concise tests
 pub struct TestContext<'a> {
-    pub(crate) arena: Arena<AstNode<'a>>,
-    pub(crate) ref_arena: Arena<&'a AstNode<'a>>,
+    pub(crate) arenas: Arenas<'a>,
 }
 
 pub fn ctx<'a>() -> TestContext<'a> {
     TestContext {
-        arena: Arena::new(),
-        ref_arena: Arena::new(),
+        arenas: Arenas::new(),
     }
 }
 
@@ -21,8 +18,7 @@ impl<'a> TestContext<'a> {
     pub fn parse(&'a self, filename: &str, source: &'a str) -> &'a AstNode<'a> {
         let lang_profile =
             LangProfile::detect_from_filename(filename).expect("could not load language profile");
-        AstNode::parse(source, lang_profile, &self.arena, &self.ref_arena)
-            .expect("syntax error in source")
+        AstNode::parse(source, lang_profile, &self.arenas).expect("syntax error in source")
     }
 }
 

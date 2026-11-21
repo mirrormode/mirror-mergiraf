@@ -56,7 +56,7 @@ impl<'a> Leader<'a> {
 
     /// The type of this node, which is guaranteed to be the same for all representatives
     /// of this leader.
-    pub fn kind(&self) -> &'static str {
+    pub fn kind(&self) -> &'a str {
         self.0.node.kind
     }
 
@@ -290,7 +290,7 @@ impl<'a> ClassMapping<'a> {
     /// In some cases it is possible that this field name differs from revision to revision.
     /// We currently ignore this case and just return the first field name of any representative
     /// of this leader.
-    pub fn field_name(&self, leader: &Leader<'a>) -> Option<&'static str> {
+    pub fn field_name(&self, leader: &Leader<'a>) -> Option<&'a str> {
         leader.as_representative().node.field_name.or_else(|| {
             self.internal_representatives(leader)
                 .iter()

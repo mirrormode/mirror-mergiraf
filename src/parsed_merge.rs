@@ -254,7 +254,7 @@ impl<'a> ParsedMerge<'a> {
         &self,
         revision: Revision,
         tree: &'b AstNode<'b>,
-    ) -> HashMap<(&'static str, Range<usize>), &'b AstNode<'b>> {
+    ) -> HashMap<(&'b str, Range<usize>), &'b AstNode<'b>> {
         let mut map = HashMap::new();
         self.recursively_index_node(revision, tree, &mut map);
         map
@@ -264,7 +264,7 @@ impl<'a> ParsedMerge<'a> {
         &self,
         revision: Revision,
         node: &'b AstNode<'b>,
-        map: &mut HashMap<(&'static str, Range<usize>), &'b AstNode<'b>>,
+        map: &mut HashMap<(&'b str, Range<usize>), &'b AstNode<'b>>,
     ) {
         match self.rev_range_to_merged_range(node.byte_range.clone(), revision) {
             Some(range) => {
