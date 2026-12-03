@@ -543,10 +543,10 @@ mod tests {
 
         let matching = matcher.match_trees(t1, t2, None);
 
-        assert_eq!(matching.exact.len(), 21);
-        assert_eq!(matching.container.len(), 6);
-        assert_eq!(matching.recovery.len(), 20);
-        assert_eq!(matching.full.len(), 41);
+        assert_eq!(matching.exact.len(), 14);
+        assert_eq!(matching.container.len(), 1);
+        assert_eq!(matching.recovery.len(), 23);
+        assert_eq!(matching.full.len(), 37);
     }
 
     #[test]
@@ -568,10 +568,10 @@ mod tests {
 
         let matching = matcher.match_trees(t1, t2, None);
 
-        assert_eq!(matching.exact.len(), 21);
-        assert_eq!(matching.container.len(), 6);
-        assert_eq!(matching.recovery.len(), 11);
-        assert_eq!(matching.full.len(), 38);
+        assert_eq!(matching.exact.len(), 14);
+        assert_eq!(matching.container.len(), 1);
+        assert_eq!(matching.recovery.len(), 1);
+        assert_eq!(matching.full.len(), 16);
     }
 
     #[test]
