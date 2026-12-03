@@ -1326,7 +1326,7 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
                         "bind",
                         "signature",
                         "data_type",
-                        "type_synomym", // typo to be fixed by https://github.com/tree-sitter/tree-sitter-haskell/pull/145
+                        "type_synonym",
                         "deriving_instance",
                         "kind_signature",
                         "newtype",
@@ -1342,8 +1342,8 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
                 signature("signature", vec![vec![Field("name")]]),
                 signature("name", vec![vec![]]), // in deriving lists
                 signature("kind_signature", vec![vec![Field("name")]]),
-                signature("type_synomym", vec![vec![Field("name")]]), // typo to be fixed by https://github.com/tree-sitter/tree-sitter-haskell/pull/145
-                signature("variable", vec![vec![]]),                  // in import/export children
+                signature("type_synonym", vec![vec![Field("name")]]),
+                signature("variable", vec![vec![]]), // in import/export children
                 signature("bind", vec![vec![Field("name")]]),
                 signature("deriving_instance", vec![vec![]]),
                 signature("data_type", vec![vec![Field("name")]]),
