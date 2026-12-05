@@ -68,9 +68,9 @@ def main():
         print()
 
     if n_noncompat:
-        print("--- Non-compatible updates (edit Cargo.toml version) ---")
+        print("--- Non-compatible updates (edit Cargo.toml version; needs `cargo-edit` binaries) ---")
         for name, current, ver in noncompat:
-            print(f"  [NON-COMPAT] {name:<30} {current:<12} -> {ver:<12}   cargo +nightly update -Z unstable-options --breaking {name}")
+            print(f"  [NON-COMPAT] {name:<30} {current:<12} -> {ver:<12}   cargo upgrade --incompatible -p {name}")
         print()
 
     if n_deprecated:
