@@ -1211,10 +1211,23 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
             commutative_parents: vec![
                 CommutativeParent::new("binding_set", "{", "\n", "}"),
                 CommutativeParent::new("formals", "{", ",\n", "}"),
+                // Lists aren't commutative in general, but the module system treats
+                // `imports = [ ... ];` as an unordered collection of modules
+                CommutativeParent::from_query(
+                    r#"(binding
+                        attrpath: (attrpath) @attrpath (#eq? @attrpath "imports")
+                        expression: (list_expression) @commutative
+                    )"#,
+                    "[",
+                    "\n",
+                    "]",
+                ),
             ],
             signatures: vec![
                 signature("binding", vec![vec![Field("attrpath")]]),
                 signature("formal", vec![vec![Field("name")]]),
+                // for elements of `imports` lists
+                signature("path_expression", vec![vec![]]),
             ],
             injections: None,
             flattened_nodes: &[],
