@@ -906,7 +906,14 @@ pub static SUPPORTED_LANGUAGES: LazyLock<Vec<LangProfile>> = LazyLock::new(|| {
                 signature("interface_declaration", vec![vec![Field("name")]]),
                 signature("delegate_declaration", vec![vec![Field("name")]]),
                 signature("record_declaration", vec![vec![Field("name")]]),
-                signature("field_declaration", vec![vec![Field("name")]]),
+                signature(
+                    "field_declaration",
+                    vec![vec![
+                        ChildKind("variable_declaration"),
+                        ChildKind("variable_declarator"),
+                        Field("name"),
+                    ]],
+                ),
                 signature(
                     "method_declaration",
                     vec![
