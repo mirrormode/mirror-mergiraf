@@ -24,6 +24,7 @@ use mergiraf::{
 #[derive(Parser, Debug)]
 #[command(version, about, long_about = None)]
 #[command(propagate_version = true)]
+#[command(after_help = "Use `mergiraf <COMMAND> --help` to see the options of a command.")]
 #[deny(missing_docs)]
 struct CliArgs {
     /// Verbosity

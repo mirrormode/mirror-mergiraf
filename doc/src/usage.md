@@ -235,6 +235,8 @@ restaurant:
     bowls: 4
 ```
 
+The original file, with its conflicts, is kept as `config.yml.orig`. Pass `--keep-backup=false` to not create this copy.
+
 You can then mark the conflict as solved with `git add` and continue merging with `git merge --continue`.
 
 ### Interactive use with Jujutsu
